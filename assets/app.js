@@ -354,7 +354,8 @@
 /* Tuiles catégories : les panneaux changent de place en tournant (sens horaire) */
 (function () {
   var box = document.querySelector('.nb-tiles'); if (!box || !box.animate) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Animations réduites sur l'appareil : on garde la rotation, mais en fondu doux au lieu de l'arc
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var rtl = document.documentElement.dir === 'rtl', hover = false, visible = true, busy = false;
   box.addEventListener('mouseenter', function () { hover = true; });
   box.addEventListener('mouseleave', function () { hover = false; });
@@ -378,7 +379,7 @@
       // point milieu poussé vers l'extérieur pour dessiner un arc
       var mx = dx / 2, my = dy / 2, ox = (b.left + b.width / 2 + mx) - cx, oy = (b.top + b.height / 2 + my) - cy, ol = Math.hypot(ox, oy) || 1, bow = Math.hypot(dx, dy) * 0.16;
       t.classList.add('is-moving');
-      var anim = t.animate([
+      var anim = calm ? t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'ease-out' }) : t.animate([
         { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1)' },
         { transform: 'translate(' + (mx + ox / ol * bow) + 'px,' + (my + oy / ol * bow) + 'px) scale(.92) rotate(' + (rtl ? -4 : 4) + 'deg)', offset: .5 },
         { transform: 'translate(0,0) scale(1)' }
