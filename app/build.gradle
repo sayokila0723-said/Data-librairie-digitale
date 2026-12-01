@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+
+def twa = [
+    applicationId : 'com.datalibrairie.app',
+    hostName      : 'datalibrairie.com',
+    launchUrl     : '/?source=app',
+    name          : 'Data Librairie',
+    themeColor    : '#0B2545',
+    navColor      : '#FFFFFF',
+    backgroundColor: '#FBF8F1',
+]
+
+android {
+    namespace 'com.datalibrairie.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId twa.applicationId
+        minSdk 21
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+        manifestPlaceholders = [hostName: twa.hostName, defaultUrl: 'https://' + twa.hostName + twa.launchUrl, launcherName: twa.name]
+        resValue 'string', 'app_name', twa.name
+        resValue 'string', 'asset_statements', '[{ "relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "web", "site": "https://' + twa.hostName + '"}}]'
+        resValue 'color', 'colorPrimary', twa.themeColor
+        resValue 'color', 'navigationColor', twa.navColor
+        resValue 'color', 'backgroundColor', twa.backgroundColor
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}
