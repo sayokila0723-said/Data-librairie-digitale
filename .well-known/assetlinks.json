@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.datalibrairie.app",
+   "sha256_cert_fingerprints": [
+    "26:FF:0F:DA:DE:46:B1:27:8E:9D:74:7D:67:B1:34:FE:0B:73:61:3F:E6:0B:08:EA:53:21:6A:31:34:F6:B4:D4"
+   ]
+  }
+ }
+]
