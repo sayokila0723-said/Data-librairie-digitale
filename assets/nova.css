@@ -811,3 +811,29 @@ html[data-theme="dark"] .soon-price { background: #3a2f12; color: #f7c714; }
 .map-shop img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
 .map-shop b { font-weight: 800; letter-spacing: .01em; }
 @media (max-width: 720px) { .map-shop { font-size: 13px; } .map-shop img { width: 24px; height: 24px; } }
+
+/* ===== Application mobile : barre de navigation du bas ===== */
+.appnav { display: none; }
+@media (max-width: 900px) {
+  .appnav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 120;
+    background: rgba(255,255,255,.96); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-top: 1px solid #e6e9ef; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px -16px rgba(11,37,69,.35); }
+  .appnav__i { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border: 0; background: none;
+    color: #5b6778; font: 600 11px/1.2 inherit; text-decoration: none; border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .appnav__i svg { transition: transform .2s; }
+  .appnav__i:active svg { transform: scale(.88); }
+  .appnav__i[aria-current="page"] { color: #0b2545; }
+  .appnav__i[aria-current="page"]::before { content: ""; position: absolute; top: -6px; width: 26px; height: 3px; border-radius: 0 0 3px 3px; background: #f7c714; }
+  .appnav__i--wa { color: #1f8a43; }
+  .appnav__badge { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #e11d48; color: #fff;
+    font: 800 11px/18px inherit; text-align: center; box-shadow: 0 0 0 2px #fff; }
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .map-float, .wa-float { display: none !important; }
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+}
+html[data-theme="dark"] .appnav { background: rgba(17,24,33,.94); border-top-color: #243041; }
+html[data-theme="dark"] .appnav__i { color: #9aa7b8; }
+html[data-theme="dark"] .appnav__i[aria-current="page"] { color: #fff; }
+html[data-theme="dark"] .appnav__badge { box-shadow: 0 0 0 2px #111821; }
+/* Dans l'appli installée : pas de barre du haut superflue */
+@media (display-mode: standalone) { .topbar { display: none; } }

@@ -261,3 +261,38 @@ PAGES = {
 import web_services as _W
 SERVICE_GROUPS.append(_W.GROUP)
 SERVICES.extend(_W.SERVICES)
+
+# --- Politique de confidentialité (exigée par Google Play) ---
+PAGES["politique-de-confidentialite"] = {
+ "fr": ("Politique de confidentialité", "<p>Dernière mise à jour : 1er décembre 2026.</p>"
+  "<p>Cette politique s’applique au site datalibrairie.com et à l’application mobile <strong>Data Librairie</strong> (Android), édités par Data Librairie digitale, 514 Charaf, Mag 2, Marrakech, Maroc.</p>"
+  "<h2>1. Données que nous recevons</h2><ul><li><strong>Votre commande</strong> : quand vous validez une commande, le site prépare un message WhatsApp contenant votre nom, votre téléphone, votre adresse de livraison et les articles choisis. Ces informations nous parviennent seulement si vous envoyez ce message.</li>"
+  "<li><strong>Vos messages</strong> : ce que vous nous écrivez sur WhatsApp, par téléphone ou par e-mail.</li></ul>"
+  "<p>Nous ne créons pas de compte client, nous n’utilisons ni publicité ciblée ni outil de mesure d’audience, et nous ne demandons pas l’accès à votre position, à vos contacts, à votre appareil photo ou à vos fichiers.</p>"
+  "<h2>2. Données stockées sur votre téléphone</h2><p>Votre panier et vos préférences (langue, mode nuit) sont enregistrés uniquement sur votre appareil. Une copie des pages visitées est gardée sur votre appareil pour que l’application fonctionne plus vite et hors connexion. Vous pouvez tout effacer en vidant les données de l’application ou du navigateur.</p>"
+  "<h2>3. Utilisation</h2><p>Vos informations servent uniquement à préparer, livrer et suivre votre commande ou votre demande de service, et à vous répondre. Elles ne sont jamais vendues.</p>"
+  "<h2>4. Services de tiers</h2><p>Les commandes passent par WhatsApp (Meta) et la carte par Google Maps (Google) : leurs propres politiques de confidentialité s’appliquent lorsque vous les utilisez. Le site est hébergé par GitHub Pages.</p>"
+  "<h2>5. Conservation et vos droits</h2><p>Nous gardons les informations de commande le temps nécessaire au suivi de la commande et aux obligations légales. Conformément à la loi marocaine 09-08, vous pouvez demander l’accès, la rectification ou la suppression de vos données en nous écrivant sur WhatsApp au +212 760-923785.</p>"
+  "<h2>6. Enfants</h2><p>Les commandes doivent être passées par un adulte (parent ou tuteur).</p>"),
+ "en": ("Privacy policy", "<p>Last updated: 1 December 2026.</p>"
+  "<p>This policy covers datalibrairie.com and the <strong>Data Librairie</strong> Android app, published by Data Librairie digitale, 514 Charaf, Shop 2, Marrakech, Morocco.</p>"
+  "<h2>1. Data we receive</h2><ul><li><strong>Your order</strong>: when you place an order, the site prepares a WhatsApp message with your name, phone number, delivery address and chosen items. We only receive it if you send that message.</li>"
+  "<li><strong>Your messages</strong>: what you send us by WhatsApp, phone or e-mail.</li></ul>"
+  "<p>We do not create customer accounts, use targeted advertising or audience-measurement tools, or ask for access to your location, contacts, camera or files.</p>"
+  "<h2>2. Data stored on your phone</h2><p>Your cart and preferences (language, dark mode) are saved only on your device, along with a copy of visited pages so the app is faster and works offline. Clearing the app or browser data removes everything.</p>"
+  "<h2>3. Use</h2><p>Your information is used only to prepare, deliver and follow up your order or service request and to reply to you. It is never sold.</p>"
+  "<h2>4. Third-party services</h2><p>Orders go through WhatsApp (Meta) and the map through Google Maps (Google); their own privacy policies apply when you use them. The site is hosted on GitHub Pages.</p>"
+  "<h2>5. Retention and your rights</h2><p>We keep order information as long as needed to follow up the order and meet legal obligations. Under Moroccan law 09-08 you may request access, correction or deletion by messaging us on WhatsApp at +212 760-923785.</p>"
+  "<h2>6. Children</h2><p>Orders must be placed by an adult (parent or guardian).</p>"),
+ "ar": ("سياسة الخصوصية", "<p>آخر تحديث: 1 دجنبر 2026.</p>"
+  "<p>تسري هذه السياسة على الموقع datalibrairie.com وعلى تطبيق <strong>Data Librairie</strong> لأندرويد، الصادرين عن Data المكتبة الرقمية، 514 الشرف، المحل 2، مراكش، المغرب.</p>"
+  "<h2>1. المعطيات التي نتلقاها</h2><ul><li><strong>طلبك</strong>: عند تأكيد الطلب، يُعِدّ الموقع رسالة واتساب تتضمن اسمك ورقم هاتفك وعنوان التوصيل والمنتجات المختارة، ولا نتوصل بها إلا إذا أرسلت هذه الرسالة.</li>"
+  "<li><strong>رسائلك</strong>: ما تكتبه لنا عبر واتساب أو الهاتف أو البريد الإلكتروني.</li></ul>"
+  "<p>لا ننشئ حسابات للزبناء، ولا نستعمل الإعلانات الموجهة أو أدوات قياس الزيارات، ولا نطلب الوصول إلى موقعك أو جهات اتصالك أو الكاميرا أو ملفاتك.</p>"
+  "<h2>2. المعطيات المحفوظة على هاتفك</h2><p>تُحفظ سلتك وتفضيلاتك (اللغة، الوضع الليلي) على جهازك فقط، مع نسخة من الصفحات التي زرتها ليعمل التطبيق بسرعة ودون اتصال. يمكنك حذف كل شيء بمسح بيانات التطبيق أو المتصفح.</p>"
+  "<h2>3. الاستعمال</h2><p>تُستعمل معلوماتك فقط لإعداد طلبك أو خدمتك وتوصيلها وتتبعها والرد عليك، ولا تُباع أبداً.</p>"
+  "<h2>4. خدمات أطراف أخرى</h2><p>تمر الطلبات عبر واتساب (Meta) والخريطة عبر خرائط Google (Google)، وتسري سياسات الخصوصية الخاصة بهما عند استعمالهما. الموقع مستضاف على GitHub Pages.</p>"
+  "<h2>5. مدة الحفظ وحقوقك</h2><p>نحتفظ بمعلومات الطلب المدة اللازمة لتتبعه وللالتزامات القانونية. وفقاً للقانون المغربي 09-08 يمكنك طلب الاطلاع على معطياتك أو تصحيحها أو حذفها بمراسلتنا عبر واتساب على الرقم ‎+212 760-923785.</p>"
+  "<h2>6. الأطفال</h2><p>يجب أن يتم الطلب من طرف شخص راشد (الأب أو الأم أو الولي).</p>"),
+}
+UI["fr"]["privacy"] = "Confidentialité"; UI["en"]["privacy"] = "Privacy"; UI["ar"]["privacy"] = "الخصوصية"

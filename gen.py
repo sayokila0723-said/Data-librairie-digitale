@@ -3,6 +3,7 @@ import os as _os
 BASE = _os.path.dirname(_os.path.abspath(__file__)) + "/"
 import os, re, json, shutil, html, unicodedata, sys
 sys.path.insert(0, os.path.dirname(__file__))
+import pwa as PWA
 import catalog, i18n_products as IP, site_i18n as SI, nova_i18n as NV, variants as VR, pay_i18n as PJ
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else _os.path.join(BASE, "..", "site")
@@ -186,7 +187,7 @@ def head(L, title, root, desc=""):
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{root}{"" if l == "fr" else l + "/"}{{FILE}}">' for l in LANGS)
     return (f'<!doctype html><html lang="{L}"{d}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{E(title)} – {E(U["brand"])}</title><meta name="description" content="{E(desc or U["footer_about"])}">'
-            f'<link rel="icon" href="{root}img/favicon.png">{alt}{FONTS}<link rel="stylesheet" href="{root}assets/site.css?v={ASSET_V}"><link rel="stylesheet" href="{root}assets/digitale.css?v={ASSET_V}"><link rel="stylesheet" href="{root}assets/nova.css?v={ASSET_V}"><link rel="stylesheet" href="{root}assets/dark.css?v={ASSET_V}">'
+            f'<link rel="icon" href="{root}img/favicon.png">{PWA.head_tags(root)}{alt}{FONTS}<link rel="stylesheet" href="{root}assets/site.css?v={ASSET_V}"><link rel="stylesheet" href="{root}assets/digitale.css?v={ASSET_V}"><link rel="stylesheet" href="{root}assets/nova.css?v={ASSET_V}"><link rel="stylesheet" href="{root}assets/dark.css?v={ASSET_V}">'
             '<script>(function(){var t=null;try{t=localStorage.getItem("ld_theme")}catch(e){}if(t==="dark"||(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")})()</script></head>')
 
 def catmenu(L, root, services=True):
@@ -268,7 +269,7 @@ def pay_badges(L, big=False):
 def footer(L, file, root):
     U = SI.UI[L]
     cats = "".join(f'<li><a href="{gslug(g)}.html">{E(gname(g, L))}</a></li>' for g in GROUPS)
-    info = "".join(f'<li><a href="{f}">{E(t)}</a></li>' for f, t in [("services.html", U["services"]), ("a-propos.html", U["about"]), ("paiement.html", PJ.J[L]["pays_t"]), ("livraison-retours.html", U["delivery"]), ("conditions-generales-de-vente.html", U["terms"]), ("contact.html", U["contact"])])
+    info = "".join(f'<li><a href="{f}">{E(t)}</a></li>' for f, t in [("services.html", U["services"]), ("a-propos.html", U["about"]), ("paiement.html", PJ.J[L]["pays_t"]), ("livraison-retours.html", U["delivery"]), ("conditions-generales-de-vente.html", U["terms"]), ("politique-de-confidentialite.html", U["privacy"]), ("contact.html", U["contact"])])
     langs = "".join(f'<a href="{root}{"" if l == "fr" else l + "/"}{file}" class="{"is-active" if l == L else ""}" lang="{l}">{SI.UI[l]["lang_name"]}</a>' for l in LANGS)
     i18n = {k: U[k] for k in ["wa_hello", "wa_name", "wa_addr", "wa_unit", "wa_service", "toast", "results_for", "no_result", "all_products", "order", "in_stock"]}
     i18n.update({k: v for k, v in PJ.J[L].items() if isinstance(v, str)}); i18n["cur"] = "درهم" if L == "ar" else "Dhs"
@@ -286,7 +287,7 @@ def footer(L, file, root):
   <nav class="langs langs--footer">{langs}</nav></div>
 </div><div class="footer__bottom"><div class="container footer__bottom-inner"><span>© 2026 {E(U["brand"])} — {E(U["rights"])}</span>{pay_badges(L)}</div></div></footer>
 <a class="map-float" href="{E(GO_URL)}" target="_blank" rel="noopener" aria-label="{E(FIND[L]["float_"])}" title="{E(FIND[L]["float_"])}">{ic("pin", 26)}<span>{E(FIND[L]["btn"])}</span></a><a class="wa-float js-wa" href="{wa(U["wa_q"])}" target="_blank" rel="noopener" aria-label="WhatsApp">{ic("whatsapp", 30)}</a>
-<div id="toast" class="toast" hidden></div>
+{PWA.bottom_nav(L, root, ic, wa(U["wa_q"]), {"index.html": "home", "recherche.html": "search"}.get(file, ""))}<div id="toast" class="toast" hidden></div>
 <script>window.I18N={i18n};window.ROOT="{root}";window.LANG="{L}";</script>
 <script src="{root}config.js"></script><script src="{root}assets/app.js?v={ASSET_V}"></script>
 </body></html>'''
@@ -784,5 +785,6 @@ if __name__ == "__main__":
     for L in LANGS:
         build_home(L); build_categories(L); build_products(L); build_services(L); build_pages(L); build_shop_pages(L)
     build_404()
+    PWA.write_all(OUT, BASE, ASSET_V, LANGS, page)
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print("ok", n, "fichiers")
