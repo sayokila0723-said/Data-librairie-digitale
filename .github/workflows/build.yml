@@ -9,6 +9,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v5
+      - name: Utiliser le Xcode le plus récent (exigé par Apple)
+        run: XC=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1); echo "$XC"; sudo xcode-select -s "$XC"
       - name: Compiler pour le simulateur et publier le journal
         run: |
           set +e
