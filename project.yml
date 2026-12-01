@@ -1,0 +1,22 @@
+name: DataLibrairie
+options:
+  bundleIdPrefix: com.datalibrairie
+  deploymentTarget: { iOS: "15.0" }
+targets:
+  DataLibrairie:
+    type: application
+    platform: iOS
+    sources: [DataLibrairie]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.datalibrairie.app
+        PRODUCT_NAME: Data Librairie
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: DataLibrairie/Info.plist
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: $(DEVELOPMENT_TEAM)

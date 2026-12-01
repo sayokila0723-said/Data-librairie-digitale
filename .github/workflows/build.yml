@@ -1,0 +1,26 @@
+name: Compiler l'application iOS (vérification)
+on:
+  push:
+    branches: [ios]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Compiler pour le simulateur et publier le journal
+        run: |
+          set +e
+          mkdir -p out
+          {
+            xcodebuild -version
+            brew install xcodegen && xcodegen generate
+            xcodebuild -project DataLibrairie.xcodeproj -scheme DataLibrairie -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -configuration Release CODE_SIGNING_ALLOWED=NO -derivedDataPath dd build
+            echo "EXIT=$?"
+          } > out/build.log 2>&1
+          APP=$(find dd -name "*.app" -path "*iphonesimulator*" | head -1); [ -n "$APP" ] && (cd "$(dirname "$APP")" && zip -qr "$GITHUB_WORKSPACE/out/DataLibrairie-simulateur.zip" "$(basename "$APP")")
+          grep -E "error:|warning: .*App.swift|BUILD (SUCCEEDED|FAILED)|EXIT=" out/build.log | tail -40 > out/resume.txt
+          cd out && git init -q && git checkout -q -b ios-build && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "iOS build ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ios-build
