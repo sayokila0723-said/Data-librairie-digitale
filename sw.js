@@ -1,5 +1,5 @@
 // Service worker Data Librairie : appli rapide et utilisable hors connexion
-const V = 'dl-202612010951', CORE = V + '-core', PAGES = V + '-pages', IMG = V + '-img';
+const V = 'dl-202612041105', CORE = V + '-core', PAGES = V + '-pages', IMG = V + '-img';
 const PRE = ['/', '/index.html', '/hors-ligne.html', '/en/hors-ligne.html', '/ar/hors-ligne.html', '/menu.html', '/en/menu.html', '/ar/menu.html',
   '/config.js', '/manifest.webmanifest', '/img/app/icon-any-192.png', '/img/logo-entete2.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CORE).then(c => Promise.all(PRE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
